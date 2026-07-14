@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Resume Screener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <h1>Smart Resume Screener</h1>
+            <p id="llm-status" class="status"></p>
+        </div>
+        <button class="btn btn-ghost" onclick="resetAll()">Reset case file</button>
+    </header>
+
+    <main>
+        <section class="card">
+            <span class="step-num">01</span>
+            <div class="card-body">
+                <h2>Job description</h2>
+                <input id="jd-title" placeholder="Job title — e.g. Backend Engineer" />
+                <textarea id="jd-text" rows="6" placeholder="Paste the job description here..."></textarea>
+                <button class="btn btn-primary" onclick="submitJD()">Save job description</button>
+                <p id="jd-status" class="inline-status"></p>
+            </div>
+        </section>
+
+        <section class="card">
+            <span class="step-num">02</span>
+            <div class="card-body">
+                <h2>Candidate resumes</h2>
+                <div class="upload-row">
+                    <input type="file" id="resume-file" accept=".pdf,.txt" multiple />
+                    <button class="btn btn-primary" onclick="uploadResumes()">Upload &amp; parse</button>
+                </div>
+                <div id="candidates-list" class="candidate-list"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <span class="step-num">03</span>
+            <div class="card-body">
+                <h2>Score against job description</h2>
+                <button id="match-button" class="btn btn-primary" onclick="runAllMatches()">Score all candidates</button>
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Fit</th>
+                            <th>Justification</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js?v=4"></script>
+</body>
+
+</html>

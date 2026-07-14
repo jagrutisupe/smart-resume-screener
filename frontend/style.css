@@ -1,0 +1,223 @@
+:root {
+    --ink: #16213d;
+    --ink-soft: #4a5578;
+    --paper: #f4f5f1;
+    --paper-card: #ffffff;
+    --line: #dcded6;
+    --accent: #0f7b6c;
+    --accent-soft: #e3f1ed;
+    --gold: #b9862f;
+    --gold-soft: #f6ecd9;
+    --brick: #a8493d;
+    --brick-soft: #f4e5e2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", -apple-system, sans-serif;
+    background: var(--paper);
+    margin: 0;
+    padding: 0 0 4rem;
+    color: var(--ink);
+}
+
+.topbar {
+    background: var(--ink);
+    color: white;
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.topbar-inner h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.status {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: #b8c4e0;
+}
+
+main {
+    max-width: 780px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.card {
+    position: relative;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem 1.75rem;
+    overflow: hidden;
+}
+
+.step-num {
+    position: absolute;
+    top: -0.6rem;
+    right: 0.75rem;
+    font-family: "Fraunces", serif;
+    font-size: 4.5rem;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.05;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.card-body h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+    color: var(--ink);
+}
+
+input[type="text"],
+input:not([type]),
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.92rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    background: white;
+}
+
+.upload-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.btn {
+    font-family: "Inter", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0c6357;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #b8c4e0;
+    border: 1px solid #3a4568;
+}
+
+.btn-ghost:hover {
+    color: white;
+    border-color: #b8c4e0;
+}
+
+.inline-status {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.candidate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.candidate-chip {
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+}
+
+th {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    vertical-align: top;
+}
+
+.score-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.score-high {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.score-mid {
+    background: var(--gold-soft);
+    color: var(--gold);
+}
+
+.score-low {
+    background: var(--brick-soft);
+    color: var(--brick);
+}
